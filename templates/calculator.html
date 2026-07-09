@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Calculator - CalcPro{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="calculator-container p-4 rounded-4 shadow-lg glass-panel">
+            <div class="display-box mb-3 p-3 text-end rounded-3">
+                <div id="history-display" class="text-muted small" style="min-height: 20px;"></div>
+                <div id="main-display" class="fs-1 fw-bold overflow-hidden" style="white-space: nowrap;">0</div>
+            </div>
+            
+            <div class="calculator-grid">
+                <!-- Row 1: Sci Functions -->
+                <button class="btn btn-sci" onclick="appendOp('sin(')">sin</button>
+                <button class="btn btn-sci" onclick="appendOp('cos(')">cos</button>
+                <button class="btn btn-sci" onclick="appendOp('tan(')">tan</button>
+                <button class="btn btn-action" onclick="clearDisplay()">C</button>
+                <button class="btn btn-action" onclick="deleteLast()">DEL</button>
+                
+                <!-- Row 2: More Sci -->
+                <button class="btn btn-sci" onclick="appendOp('log(')">log</button>
+                <button class="btn btn-sci" onclick="appendOp('sqrt(')">√</button>
+                <button class="btn btn-sci" onclick="appendOp('^')">^</button>
+                <button class="btn btn-sci" onclick="appendOp('(')">(</button>
+                <button class="btn btn-sci" onclick="appendOp(')')">)</button>
+
+                <!-- Normal Keypad -->
+                <button class="btn btn-num" onclick="appendNum('7')">7</button>
+                <button class="btn btn-num" onclick="appendNum('8')">8</button>
+                <button class="btn btn-num" onclick="appendNum('9')">9</button>
+                <button class="btn btn-op" onclick="appendOp('/')">÷</button>
+                <button class="btn btn-op" onclick="appendOp('*')">×</button>
+
+                <button class="btn btn-num" onclick="appendNum('4')">4</button>
+                <button class="btn btn-num" onclick="appendNum('5')">5</button>
+                <button class="btn btn-num" onclick="appendNum('6')">6</button>
+                <button class="btn btn-op" onclick="appendOp('-')">−</button>
+                <button class="btn btn-op" onclick="appendOp('+')">+</button>
+
+                <button class="btn btn-num" onclick="appendNum('1')">1</button>
+                <button class="btn btn-num" onclick="appendNum('2')">2</button>
+                <button class="btn btn-num" onclick="appendNum('3')">3</button>
+                <button class="btn btn-sci" onclick="appendOp('pi')">π</button>
+                <button class="btn btn-sci" onclick="appendOp('e')">e</button>
+
+                <button class="btn btn-num" style="grid-column: span 2;" onclick="appendNum('0')">0</button>
+                <button class="btn btn-num" onclick="appendNum('.')">.</button>
+                <button class="btn btn-equal" style="grid-column: span 2;" onclick="calculate()">=</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

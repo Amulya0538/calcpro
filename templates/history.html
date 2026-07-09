@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}History - CalcPro{% endblock %}
+{% block content %}
+<div class="glass-panel p-4 rounded-4 shadow-sm">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+        <h2 class="mb-0">Calculation History</h2>
+        <div>
+            <a href="{% url 'export_csv' %}" class="btn btn-success btn-sm"><i class="bi bi-filetype-csv"></i> Export CSV</a>
+            <a href="{% url 'export_pdf' %}" class="btn btn-danger btn-sm"><i class="bi bi-filetype-pdf"></i> Export PDF</a>
+        </div>
+    </div>
+    
+    {% if calculations %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Expression</th>
+                    <th>Result</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for calc in calculations %}
+                <tr>
+                    <td>{{ calc.created_at|date:"M d, Y H:i" }}</td>
+                    <td class="font-monospace">{{ calc.expression }}</td>
+                    <td class="font-monospace fw-bold text-primary">{{ calc.result }}</td>
+                    <td class="text-end">
+                        <form action="{% url 'delete_history' calc.id %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted text-center py-5">No calculation history found.</p>
+    {% endif %}
+</div>
+{% endblock %}

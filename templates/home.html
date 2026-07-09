@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Home - CalcPro{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 rounded-3 shadow text-center glass-panel">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold gradient-text">Welcome to CalcPro</h1>
+        <p class="col-md-8 fs-4 mx-auto mt-4 text-muted">A responsive, feature-rich modern web calculator built with Django. Featuring a sleek UI, scientific operations, dark mode, and downloadable calculation history.</p>
+        <a href="{% url 'calculator' %}" class="btn btn-shine btn-lg mt-4 shadow-sm pulse-button">Open Calculator <i class="bi bi-arrow-right"></i></a>
+    </div>
+</div>
+<div class="row align-items-md-stretch">
+    <div class="col-md-6 mb-4">
+        <div class="h-100 p-5 rounded-3 glass-panel">
+            <h2>Scientific Capabilities</h2>
+            <p>Perform complex calculations with built-in scientific functions like trigonometric functions, logarithms, and powers.</p>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="h-100 p-5 rounded-3 glass-panel">
+            <h2>History & Export</h2>
+            <p>Easily access your past calculations, clear your history, and export records as CSV or PDF files.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
